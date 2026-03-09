@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | DINESH Sports Hub</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+    <nav class="glass">
+        <div class="logo">DINESH <span>SPORTS</span></div>
+        <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/dashboard">Dashboard</a></li>
+            <li><a href="/logout">Logout</a></li>
+        </ul>
+    </nav>
+
+    <div style="padding: 120px 50px 50px;">
+        <h1 style="margin-bottom: 30px;">Welcome, {{ session['username'] }}</h1>
+
+        <div class="glass" style="padding: 30px;">
+            <h2 style="margin-bottom: 20px;">Your Bookings</h2>
+            {% if bookings %}
+            <table style="width: 100%; border-collapse: collapse; color: white;">
+                <thead>
+                    <tr style="border-bottom: 1px solid var(--glass-border); text-align: left;">
+                        <th style="padding: 15px;">Facility</th>
+                        <th style="padding: 15px;">Date</th>
+                        <th style="padding: 15px;">Time</th>
+                        <th style="padding: 15px;">Total Bill</th>
+                        <th style="padding: 15px;">Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for booking in bookings %}
+                    <tr style="border-bottom: 1px solid rgba(255,255,255,0.05);">
+                        <td style="padding: 15px;">{{ booking.facility_name }}</td>
+                        <td style="padding: 15px;">{{ booking.booking_date }}</td>
+                        <td style="padding: 15px;">{{ booking.start_time }} - {{ booking.end_time }}</td>
+                        <td style="padding: 15px;">₹{{ booking.total_amount | int }}</td>
+                        <td style="padding: 15px;">
+                            <span
+                                style="padding: 5px 12px; border-radius: 20px; font-size: 0.8rem; background: {% if booking.status == 'confirmed' %}#10b981{% elif booking.status == 'cancelled' %}#ef4444{% else %}#f59e0b{% endif %};">
+                                {{ booking.status.capitalize() }}
+                            </span>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            {% else %}
+            <p style="color: var(--text-muted);">No bookings found. <a href="/#facilities"
+                    style="color: var(--primary-color);">Book something now!</a></p>
+            {% endif %}
+        </div>
+    </div>
+</body>
+
+</html>

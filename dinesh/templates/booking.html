@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Facility | DINESH Sports Hub</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body style="background: var(--bg-dark);">
+    <nav class="glass">
+        <div class="logo">DINESH <span>SPORTS</span></div>
+        <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/dashboard">Dashboard</a></li>
+            <li><a href="/logout">Logout</a></li>
+        </ul>
+    </nav>
+
+    <div style="display: flex; justify-content: center; padding: 120px 20px;">
+        <div class="glass"
+            style="max-width: 600px; width: 100%; padding: 40px; display: grid; grid-template-columns: 1fr; gap: 30px;">
+            <div>
+                <h1 style="color: var(--primary-color);">Book {{ facility.name }}</h1>
+                <p style="color: var(--text-muted); margin-top: 10px;">{{ facility.description }}</p>
+                <p style="margin-top: 5px; font-weight: 600;">Rate: ₹{{ facility.hourly_rate }}/hour</p>
+            </div>
+
+            <form action="/book/{{ facility.id }}" method="POST">
+                <div style="margin-bottom: 20px;">
+                    <label style="display: block; margin-bottom: 8px;">Date</label>
+                    <input type="date" name="date"
+                        style="width: 100%; padding: 12px; border-radius: 10px; border: 1px solid var(--glass-border); background: rgba(255,255,255,0.05); color: white;"
+                        required>
+                </div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 30px;">
+                    <div>
+                        <label style="display: block; margin-bottom: 8px;">Start Time</label>
+                        <input type="time" name="start_time"
+                            style="width: 100%; padding: 12px; border-radius: 10px; border: 1px solid var(--glass-border); background: rgba(255,255,255,0.05); color: white;"
+                            required>
+                    </div>
+                    <div>
+                        <label style="display: block; margin-bottom: 8px;">Duration (Hours)</label>
+                        <select name="duration" id="duration"
+                            style="width: 100%; padding: 12px; border-radius: 10px; border: 1px solid var(--glass-border); background: rgba(255,255,255,0.05); color: white;"
+                            required>
+                            <option value="1">1 Hour</option>
+                            <option value="2">2 Hours</option>
+                            <option value="3">3 Hours</option>
+                            <option value="4">4 Hours</option>
+                            <option value="5">5 Hours</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div
+                    style="background: rgba(255,255,255,0.1); padding: 15px; border-radius: 10px; margin-bottom: 20px; text-align: center;">
+                    <span style="font-size: 1.2rem; font-weight: bold;">Total Amount: <span id="total-amount"
+                            style="color: var(--primary-color);">₹{{ facility.hourly_rate }}</span></span>
+                </div>
+
+                <script>
+                    const durationSelect = document.getElementById('duration');
+                    const totalDisplay = document.getElementById('total-amount');
+                    const hourlyRate = {{ facility.hourly_rate }};
+
+                    durationSelect.addEventListener('change', function () {
+                        const hours = parseInt(this.value);
+                        const total = hours * hourlyRate;
+                        totalDisplay.textContent = '₹' + total;
+                    });
+                </script>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Confirm Booking</button>
+            </form>
+        </div>
+    </div>
+</body>
+
+</html>
